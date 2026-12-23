@@ -1,4 +1,5 @@
 #include <iostream>
+#include <iomanip>
 #include <windows.h>
 
 using namespace std;
@@ -9,7 +10,6 @@ using namespace std;
 
 int main()
 {
-    //setlocale(LC_ALL, "Russian");
     SetConsoleOutputCP(CP_UTF8);
     cout << "Лабораторная работа №8. GIT\n";
     cout << "Вариант №4. Курсы валюты\n";
@@ -19,12 +19,17 @@ int main()
     try
     {
         read("data.txt", rates, size);
+        cout << "***** Курсы валюты *****\n\n";
         for (int i = 0; i < size; i++)
         {
-            cout << rates[i]->bank << '\n';
-            cout << rates[i]->buy << '\n';
-            cout << rates[i]->sell << '\n';
-            cout << rates[i]->address << '\n';
+            /********** вывод банка **********/
+            cout << "Банк............: " << rates[i]->bank << '\n';
+            /********** вывод адреса отделения **********/
+            cout << "Адрес отделения.: " << rates[i]->address << '\n';
+            /********** вывод курсов **********/
+            cout << fixed << setprecision(2);
+            cout << "Покупка.........: " << rates[i]->buy << '\n';
+            cout << "Продажа.........: " << rates[i]->sell << '\n';
             cout << '\n';
         }
         for (int i = 0; i < size; i++)

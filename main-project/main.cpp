@@ -8,6 +8,7 @@ using namespace std;
 #include "file_reader.h"
 #include "constants.h"
 #include "filter.h"
+#include "sort.h"
 
 void output(exchange_rate* element)
 {
@@ -38,10 +39,14 @@ int main()
         }
 
         bool (*checks[])(exchange_rate*) = { check_exchange_rate_by_bank, check_exchange_rate_by_sell };
+        void (*sorts[])(exchange_rate * [], int, int (*)(exchange_rate*, exchange_rate*)) = { bubble_sort, merge_sort };
+        int (*compares[])(exchange_rate*, exchange_rate*) = { compare_by_difference, compare_by_bank_and_address };
+
         int item;
-        cout << "Выберите способ фильтрации:\n";
+        cout << "Выберите действие:\n";
         cout << "1) отделения банка \"Беларусбанк\"\n";
         cout << "2) отделения с продажей меньше 2,5\n";
+        cout << "3) сортировка\n";
         cout << "Ваш выбор: ";
         cin >> item;
         cout << '\n';
@@ -58,6 +63,30 @@ int main()
                 cout << "Записи не найдены\n";
             }
             delete[] result;
+        }
+        else if (cin && item == 3)
+        {
+            int method;
+            int criterion;
+            cout << "Метод сортировки:\n1) обменом\n2) слиянием\nВаш выбор: ";
+            cin >> method;
+            cout << "Критерий:\n1) по убыванию разницы продажи и покупки\n2) по банку и адресу\nВаш выбор: ";
+            cin >> criterion;
+            cout << '\n';
+            if (cin && method >= 1 && method <= 2 && criterion >= 1 && criterion <= 2)
+            {
+                auto sort_function = sorts[method - 1];
+                auto compare_function = compares[criterion - 1];
+                sort_function(rates, size, compare_function);
+                for (int i = 0; i < size; i++)
+                {
+                    output(rates[i]);
+                }
+            }
+            else
+            {
+                cout << "Неверный пункт меню\n";
+            }
         }
         else
         {
